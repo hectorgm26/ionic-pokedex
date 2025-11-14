@@ -1,0 +1,38 @@
+.border-bottom {
+    border-bottom: 2px solid #000;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+}
+
+ion-input {
+  flex: 1;
+  --background: #ffffff;
+  --padding-start: 15px;
+  --padding-end: 15px;
+  --color: #000000; // texto negro (para que se vea si hay modo oscuro)
+
+  height: 45px; 
+}
+
+/* Botón de búsqueda */
+.search-btn {
+  height: 45px;
+  width: 50px;
+  --border-radius: 14px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.search-btn ion-icon {
+  font-size: 45px;
+  color: black;
+}

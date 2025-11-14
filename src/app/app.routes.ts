@@ -2,12 +2,22 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
+    path: '',
+    redirectTo: 'list-pokemons',
+    pathMatch: 'full',
   },
   {
-    path: '',
-    redirectTo: 'home',
-    pathMatch: 'full',
+    path: 'list-pokemons',
+    loadComponent: () =>
+      import('./pages/list-pokemons/list-pokemons.page').then(
+        (m) => m.ListPokemonsPage
+      ),
+  },
+  {
+    path: 'detail-pokemon/:id',
+    loadComponent: () =>
+      import('./pages/detail-pokemon/detail-pokemon.page').then(
+        (m) => m.DetailPokemonPage
+      ),
   },
 ];

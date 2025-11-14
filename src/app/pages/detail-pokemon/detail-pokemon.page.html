@@ -1,0 +1,146 @@
+<ion-header [translucent]="true">
+
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+    @if (pokemon) {
+
+        <ion-img [src]="pokemon.sprite"></ion-img>
+
+        <ion-card>
+            <ion-card-header class="ion-text-capitalize">
+                <ion-card-title>{{ pokemon.name }}</ion-card-title>
+            </ion-card-header>
+
+            <ion-card-content>
+                
+                <ion-grid>
+
+                    <ion-row class="ion-align-item-center">
+                        <ion-col>
+                            <ion-text>Tipo</ion-text>
+                        </ion-col>
+
+                        <ion-col>
+                            <ion-img class="ion-padding-start ion-padding-end" [src]="'assets/img/' + pokemon.type1 + '.gif'"></ion-img>
+                        </ion-col>
+
+                        <ion-col>
+                            @if (pokemon.type2) {
+                                <ion-img class="ion-padding-start ion-padding-end" [src]="'assets/img/' + pokemon.type2 + '.gif'"></ion-img>
+                            }
+                        </ion-col>
+                    </ion-row>
+
+                    <ion-row>
+                        <ion-col>
+                            <ion-text>Peso</ion-text>
+                        </ion-col>
+
+                        <ion-col>
+                            <ion-text>{{ pokemon.weight }} Kg.</ion-text>
+                        </ion-col>
+
+                        <ion-col class="ion-text-end">
+                            <ion-text>Altura</ion-text>
+                        </ion-col>
+
+                        <ion-col class="ion-text-end">
+                            <ion-text>{{ pokemon.height }} m.</ion-text>
+                        </ion-col>
+                    </ion-row>
+
+                </ion-grid>
+
+            </ion-card-content>
+        </ion-card>
+
+        <ion-card>
+
+            <ion-card-header class="ion-text-capitalize">
+                <ion-card-title>Habilidades</ion-card-title>
+            </ion-card-header>
+
+            <ion-card-content>
+                
+                <ion-grid>
+                    <ion-row>
+                        <ion-col size="5">
+                            <ion-text>Principales</ion-text>
+                        </ion-col>
+
+                        <ion-col size="7" class="ion-text-end">
+                            @for (ability of pokemon.abilities; track ability) {
+                                <ion-text>
+                                    <div>{{ ability }}</div>
+                                </ion-text>
+                            }
+                        </ion-col>
+                    </ion-row>
+
+                    @if (pokemon.hiddenAbility) {
+                        <ion-row>
+                            <ion-col size="5">
+                                <ion-text>Oculta</ion-text>
+                            </ion-col>
+
+                            <ion-col size="7" class="ion-text-end">
+                                <ion-text>{{ pokemon.hiddenAbility }}</ion-text>
+                            </ion-col>
+                        </ion-row>
+                    }
+                </ion-grid>
+
+            </ion-card-content>
+        </ion-card>
+
+        <ion-card>
+
+            <ion-card-header class="ion-text-capitalize">
+                <ion-card-title>Estadísticas Base</ion-card-title>
+            </ion-card-header>
+
+            <ion-card-content>
+                
+                <ion-grid>
+
+                    @for (pokemonStat of pokemonStats; track pokemonStat ) {
+
+                        @let value = pokemon | getStat : pokemonStat.stat;
+
+                        @let progress = value / 255;
+
+                        @let color = value >= 100 ? 'success' : value >= 50 ? 'warning' : 'danger';
+
+                        <ion-row>
+                            <ion-col size="4">
+                                <ion-text>{{ pokemonStat.name }}</ion-text>
+                            </ion-col>
+
+                            <ion-col size="2">
+                                <ion-text>{{ value }}</ion-text>
+                            </ion-col>
+
+                            <ion-col>
+                                <ion-progress-bar 
+                                    [value]="progress" 
+                                    [color]="color">
+                                </ion-progress-bar> 
+                            </ion-col>
+                        </ion-row>
+                    }
+                
+                </ion-grid>
+
+            </ion-card-content>
+        </ion-card>
+    }
+
+    <ion-fab slot="fixed" vertical="top" horizontal="end">
+        <ion-fab-button (click)="goBack()">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+        </ion-fab-button>
+    </ion-fab>
+
+</ion-content>

@@ -1,9 +1,17 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: '03-pokedex-app',
-  webDir: 'www'
+  appId: 'com.pokedex.demo.app',
+  appName: 'ionic-pokedex-app',
+  webDir: 'www',
+  android: {
+    adjustMarginsForEdgeToEdge: 'force',
+  },
+  plugins: {
+    CapacitorHttp: {
+      enabled: true,
+    },
+  },
 };
 
 export default config;

@@ -1,0 +1,62 @@
+<ion-header [translucent]="true">
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+    <div class="search-container">
+
+        <ion-input
+            placeholder="Buscar Pokémon..."
+            (keyup.enter)="searchPokemon($event)"
+            #searchBox>
+        </ion-input>
+
+        <ion-button class="search-btn"
+            (click)="searchPokemon({ target: { value: searchBox.value } })">
+            <ion-icon name="search-circle-outline"></ion-icon>
+        </ion-button>
+
+
+    </div>
+
+    <ion-grid>
+        @for (pokemon of pokemons; track pokemon.id) {
+            <ion-row class="ion-align-items-center border-bottom" (click)="goToDetail(pokemon)">
+
+                <ion-col size="3">
+                    @if (pokemon.sprite) {
+                        <ion-img [src]="pokemon.sprite"></ion-img>
+                    }
+                </ion-col>
+
+                <ion-col size="4" class="ion-text-capitalize">
+                    <ion-text>{{ pokemon.name }}</ion-text>
+                </ion-col>
+
+                <ion-col size="2">
+                    <ion-img [src]="'assets/img/' + pokemon.type1 + '.gif'"></ion-img>
+                </ion-col>
+
+                <ion-col size="2">
+                    @if (pokemon.type2) {
+                        <ion-img [src]="'assets/img/' + pokemon.type2 + '.gif'"></ion-img>
+                    }
+                </ion-col>
+
+            </ion-row>
+        }
+    </ion-grid>
+
+    
+    <!-- 
+        Esl ionInfinite es un event binding de Ionic.
+        Cada vez que el usuario llega al final de la página, Ionic dispara el evento ionInfinite, y ese evento ejecuta nuevamente el metodo morePokemon($event)
+    -->
+    <ion-infinite-scroll threshold="50px" (ionInfinite)="morePokemon($event)">
+        <ion-infinite-scroll-content 
+            loadingText="Cargando..." 
+            loadingSpinner="bubbles">
+        </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+
+</ion-content>
